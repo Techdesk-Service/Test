@@ -53,8 +53,9 @@ export async function downloadPptx(r: ServiceReport, b: Branding) {
   brand(c, 0.6, 0.5, 3.0, 0.57, 20);
   c.addText(t.serviceVisit, { x: 0.6, y: 2.2, w: 7, h: 0.35, fontFace: 'Arial', fontSize: 13, bold: true, color: ACCENT, charSpacing: 4, margin: 0 });
   c.addText(r.topic.trim() || t.report, { x: 0.6, y: 2.6, w: 7.4, h: 1.4, fontFace: 'Arial', fontSize: 40, bold: true, color: NAVY, valign: 'top', margin: 0, fit: 'shrink' });
-  c.addText(`${val(r.customer)} · ${val(r.site)}`, { x: 0.6, y: 4.1, w: 7.4, h: 0.4, fontFace: 'Arial', fontSize: 18, color: MUTED, margin: 0 });
-  c.addText(`${val(r.equipment)} · ${t.projectNo} ${val(r.projectNumber ?? '')} · ${val(r.machineNumbers)}\n${val(r.servicePeriod)} · ${val(r.technicians)}`, { x: 0.6, y: 5.8, w: 7.4, h: 0.8, fontFace: 'Arial', fontSize: 13, color: MUTED, margin: 0 });
+  const join = (...xs: (string | undefined)[]) => xs.map((x) => (x ?? '').trim()).filter(Boolean).join(' · ');
+  c.addText(join(r.customer || '[___]', r.site), { x: 0.6, y: 4.1, w: 7.4, h: 0.4, fontFace: 'Arial', fontSize: 18, color: MUTED, margin: 0 });
+  c.addText(`${join(r.equipment, `${t.projectNo} ${val(r.projectNumber ?? '')}`, val(r.machineNumbers))}\n${join(val(r.servicePeriod), r.technicians)}`, { x: 0.6, y: 5.8, w: 7.4, h: 0.8, fontFace: 'Arial', fontSize: 13, color: MUTED, margin: 0 });
   const rx = W * 0.63;
   c.addShape('rect', { x: rx, y: 0, w: W - rx, h: 7.5, fill: { color: NAVY }, line: { color: NAVY, width: 0 } });
   c.addShape('rect', { x: rx, y: 0, w: 0.09, h: 7.5, fill: { color: ACCENT }, line: { color: ACCENT, width: 0 } });
@@ -75,10 +76,12 @@ export async function downloadPptx(r: ServiceReport, b: Branding) {
   });
 
   // 3 Ausgangslage
+  // Leere Kopffelder (Maschine, Einsatzart …) erscheinen nicht
+  const lines = (...xs: [string, string | undefined][]) => xs.filter(([, x]) => (x ?? '').trim()).map(([k, x]) => (k ? `${k}: ${x!.trim()}` : x!.trim())).join('\n');
   cards(content(t.background, t.general), [
-    { title: t.arrival, text: val(r.initialSituation) },
-    { title: t.equipment, text: `${val(r.equipment)}\n${t.projectNo}: ${val(r.projectNumber ?? '')}\n${t.machineNos}: ${val(r.machineNumbers)}` + (r.noCounter ? '' : `\n${t.hours}: ${val(r.operatingHours)}\n${t.cycles}: ${val(r.machineCycles)}`) },
-    { title: t.assignment, text: `${val(r.assignmentType)}\n${t.servicePeriod}: ${val(r.servicePeriod)}` },
+    ...(r.initialSituation.trim() ? [{ title: t.arrival, text: r.initialSituation.trim() }] : []),
+    { title: r.equipment.trim() ? t.equipment : t.machineNos, text: lines(['', r.equipment], [t.projectNo, r.projectNumber], [t.machineNos, r.machineNumbers], ...(r.noCounter ? [] : [[t.hours, r.operatingHours], [t.cycles, r.machineCycles]] as [string, string | undefined][])) },
+    { title: r.assignmentType.trim() ? t.assignment : t.servicePeriod, text: lines(['', r.assignmentType], [t.servicePeriod, r.servicePeriod], [t.technicians, r.technicians]) },
   ]);
 
   // 4 Findings
