@@ -15,6 +15,8 @@ import { FullPreview, printReport, ReportPreview } from './ReportDoc';
 import { FsmSendButton } from './FsmParts';
 import { ConfluenceSearchLink } from './ConfluenceParts';
 import { ToolLinks } from './ToolLinks';
+import { DiaryEditor } from './ReportDiary';
+import { fromDiary, isDiary } from '../lib/diary';
 import { cachedActivities } from '../fsmSync';
 
 const ASSIGNMENTS = ['Repair', 'Preventive maintenance', 'Commissioning', 'Installation', 'Training', 'Format change', 'Retrofit', 'Remote support', 'Inspection'];
@@ -37,13 +39,13 @@ export default function Reports() {
       <input className="search" placeholder="Suchen (Kunde, Maschine, Thema) …" value={q} onChange={(e) => setQ(e.target.value)} />
       {list.length === 0 ? <Empty>Noch keine Berichte. Tippe auf „+ Neuer Bericht“.</Empty> : (
         <div className="cards">
-          {list.map((r) => (
+          {list.map((r0) => { const r = fromDiary(r0); return (
             <button key={r.id} className="card item" onClick={() => navigate('berichte', r.id)}>
               <b>{r.customer || 'Ohne Kunde'}{r.site ? ` · ${r.site}` : ''}</b>
               <span>{r.topic || r.assignmentType || 'Servicebericht'} {r.projectNumber ? ` · Projekt ${r.projectNumber}` : ''} · Masch.-Nr. {r.machineNumbers || '—'}</span>
-              <small>{r.servicePeriod || '—'} · {(r.lang ?? 'en').toUpperCase()} · {r.findings.filter((f) => f.title || f.text || f.photos?.length).length} Arbeiten · {(r.problems ?? []).filter((p) => p.problem).length} Probleme · {missingFields(r).length ? `${missingFields(r).length} Angaben fehlen` : 'vollständig'}</small>
+              <small>{r.servicePeriod || '—'} · {(r.lang ?? 'en').toUpperCase()} · {isDiary(r0) ? `${r0.diary!.length} Stichpunkte` : `${r.findings.filter((f) => f.title || f.text || f.photos?.length).length} Arbeiten`} · {(r.problems ?? []).filter((p) => p.problem).length} Probleme · {missingFields(r).length ? `${missingFields(r).length} Angaben fehlen` : 'vollständig'}</small>
             </button>
-          ))}
+          ); })}
         </div>
       )}
       {creating && <HeaderDialog onClose={() => { setCreating(false); if (param) navigate('berichte'); }} onSave={async (r) => { await db.reports.add(r); navigate('berichte', r.id); }} />}
@@ -59,6 +61,7 @@ function HeaderDialog({ initial, onClose, onSave }: { initial?: ServiceReport; o
     const rep = emptyReport(uid(), s.name);
     rep.arrival = todayISO(); rep.departure = todayISO();
     rep.findings = [];
+    rep.diary = [];
     rep.lang = undefined; // bewusst fragen
     return rep;
   });
@@ -132,7 +135,7 @@ function ReportEditor({ id }: { id: string }) {
     return () => clearTimeout(t);
   }, [r]);
 
-  const out = r;
+  const out = useMemo(() => (r ? fromDiary(r) : r), [r]);
   const text = useMemo(() => (out ? fsmText(out) : ''), [out]);
   if (r === undefined) return <Empty>Bericht wird geladen …</Empty>;
   if (r === null) return <Empty>Bericht nicht gefunden. <a href="#/berichte">Zur Übersicht</a></Empty>;
@@ -218,6 +221,13 @@ function ReportEditor({ id }: { id: string }) {
       {r.fsm && <p className="muted small" style={{ marginTop: '-.6rem' }}>Verknüpft mit FSM-Einsatz <b>{r.fsm.code}</b>{r.fsm.sentAt ? ` · gesendet am ${new Date(r.fsm.sentAt).toLocaleString('de-DE')}` : ''}</p>}
       {busy && <p className="result warn">{busy}</p>}
 
+      {isDiary(r) ? (
+        <DiaryEditor r={r} setR={(f) => setR((x) => x && f(x))} out={out!} onHeader={() => setHeaderOpen(true)} exports={<>
+          <button className="btn primary" onClick={exportPdf}>PDF</button>
+          <button className="btn" onClick={exportPptx}>PowerPoint</button>
+          <CopyButton text={text} label="FSM-Text kopieren" className="btn" />
+        </>} />
+      ) : (
       <div className="split">
         <div className="editor">
           <section className="card head-card">
@@ -349,6 +359,7 @@ function ReportEditor({ id }: { id: string }) {
           </div>
         </aside>
       </div>
+      )}
 
       {headerOpen && <HeaderDialog initial={r} onClose={() => setHeaderOpen(false)} onSave={(x) => { setR(x); setHeaderOpen(false); }} />}
       {preview && (

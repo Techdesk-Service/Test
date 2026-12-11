@@ -1299,5 +1299,34 @@ Bolivien ⇒ Bolivia
 Kuba ⇒ Cuba
 Dominikanische Republik ⇒ Dominican Republic
 Jamaika ⇒ Jamaica
+Baugruppen ⇒ Assemblies
+Offen · {} ⇒ Open · {}
+✎ Kopf ⇒ ✎ Header
+Neuer Stichpunkt … ⇒ New bullet point …
+Eintragen ⇒ Add
+Noch offen ⇒ Still open
++ Baugruppe ⇒ + Assembly
++ Baugruppe hinzufügen ⇒ + Add assembly
+{} Punkte ⇒ {} items
+{} Punkt ⇒ {} item
+{} Punkte · {} offen ⇒ {} items · {} open
++ Stichpunkt zu {} ⇒ + Bullet point for {}
+Umbenennen ⇒ Rename
+Nur Foto ⇒ Photo only
+Heute · {} ⇒ Today · {}
+Schreib einfach mit, was du machst. ⇒ Just write down what you do.
+Ein Stichpunkt pro Sache, z. B. „Greifer neu eingemessen“. Tippe eine Baugruppe an, damit der Bericht danach sortiert wird. Was noch nicht fertig ist, markierst du als offen. ⇒ One bullet point per item, e.g. "Gripper re-calibrated". Tap an assembly so the report is sorted by it. Mark anything not yet finished as open.
+Nichts offen. ⇒ Nothing open.
+Markiere beim Eintragen „Noch offen“ oder tippe im Tagebuch auf den Punkt vor einem Eintrag. ⇒ Tick "Still open" when adding, or tap the dot in front of an entry in the diary.
+Zuständig: ⇒ Responsible:
+Drittfirma ⇒ Third party
+Gravierend? Als eigenes Problem melden ⇒ Serious? Report as a separate problem
+Eigene Probleme ⇒ Separate problems
++ Problem erfassen ⇒ + Add problem
+Übergabe ⇒ Handover
+Weitere Angaben (optional) ⇒ More details (optional)
+So wird der Bericht – direkt aus deinen Stichpunkten. Ändern geht im Tagebuch. Hier fehlt nur noch die Übergabe. ⇒ This is the report – made directly from your bullet points. Edit them in the diary. Only the handover is still needed here.
+Fehlt noch: {} ⇒ Still missing: {}
+{} Stichpunkte ⇒ {} bullet points
 `;
 export default DICT;
