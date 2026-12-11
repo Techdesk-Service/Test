@@ -266,10 +266,6 @@ export interface ServiceReport {
   summary?: ReportSummary;
   /** Sprache des Berichts (alte Berichte: Englisch) */
   lang?: 'de' | 'en';
-  /** Auf Deutsch geschrieben, Ausgabe in lang (Englisch) – Übersetzung über Copilot */
-  writeLang?: 'de';
-  /** Übersetzung je Abschnitt: Original (zum Erkennen von Änderungen) und Übersetzung */
-  translation?: Record<string, { src: string; out: string }>;
   /** FSM 1: „Keine weiteren Maßnahmen“ */
   noFurtherMeasures?: boolean;
   /** FSM 1: Information an Helpdesk (intern, nicht in der Kunden-PDF) */
