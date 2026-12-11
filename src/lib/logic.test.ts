@@ -94,11 +94,12 @@ describe('Servicebericht', () => {
     const r = { ...emptyReport('1'), customer: 'ACME', findings: [{ title: 'Sealing tool', text: 'Replaced heating element.' }] };
     const t = fsmText(r);
     expect(t).toContain('GENERAL INFORMATION');
-    expect(t).toContain('Customer / site: ACME / [___]');
+    expect(t).toContain('Customer: ACME');
     expect(t).toContain('1 WORK REPORT');
     expect(t).toContain('1. Sealing tool');
     expect(t).not.toMatch(/[*#|]/);
-    expect(missingFields(r)).toContain('Site');
+    expect(missingFields(r)).toContain('Project number');
+    expect(missingFields(r)).not.toContain('Site');
   });
   it('FSM-Aufbau wie die Checkliste, auf Deutsch', () => {
     const r = { ...emptyReport('1'), lang: 'de' as const, customer: 'ACME', initialSituation: 'Maschine stand.',
