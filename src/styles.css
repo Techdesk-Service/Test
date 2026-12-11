@@ -842,3 +842,44 @@ section.card[id="urlaub"] { scroll-margin-top: 80px; }
 .ho-tag { margin-left: .35rem; font-size: .68rem; font-weight: 700; padding: 0 .3rem; border-radius: 4px; background: var(--accent-soft); color: var(--accent-2); }
 .entry.k-pause { opacity: .65; font-style: italic; }
 .place-kpis { margin-bottom: .8rem; }
+
+/* Bericht als Tagebuch */
+.diary { display: flex; flex-direction: column; gap: .8rem; min-width: 0; }
+.diary .card { margin: 0; }
+.d-head { display: flex; justify-content: space-between; align-items: center; gap: .6rem; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.d-head > span:first-child { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.d-head-edit { color: var(--accent); font-weight: 600; font-size: .88rem; white-space: nowrap; }
+.d-tabs { margin: 0; align-self: flex-start; }
+.d-day h3 { font-size: .95rem; margin: .2rem 0 .4rem; display: flex; gap: .5rem; align-items: baseline; }
+.d-list { list-style: none; margin: 0; padding: .2rem .8rem; }
+.d-list .d-entry + .d-entry { border-top: 1px solid var(--line); }
+.d-entry { display: flex; gap: .7rem; align-items: flex-start; padding: .55rem 0; }
+.d-mark { flex: none; width: 28px; height: 28px; margin: -2px 0 0 -6px; border: 0; background: transparent; cursor: pointer; position: relative; }
+.d-mark::after { content: ''; position: absolute; left: 9px; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.d-mark.open::after { border-radius: 2px; background: transparent; border: 2px solid #E08A1E; width: 8px; height: 8px; }
+.d-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .25rem; }
+.d-text { border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: left; cursor: text; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+.d-entry.is-open .d-text { color: var(--text); font-weight: 500; }
+.d-edit { display: flex; flex-direction: column; gap: .4rem; }
+.d-edit .row { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.d-edit select { flex: 1; min-width: 8rem; }
+.d-composer { position: sticky; bottom: .5rem; z-index: 5; display: flex; flex-direction: column; gap: .5rem; box-shadow: 0 6px 24px rgba(15, 23, 42, .12); }
+.d-input { display: flex; gap: .4rem; align-items: flex-end; }
+.d-input textarea { flex: 1; min-height: 44px; resize: vertical; }
+.d-input .btn { min-height: 44px; }
+.icon-btn { min-width: 44px; padding: 0; justify-content: center; }
+.d-opts { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.d-opts select { max-width: 60%; }
+.pill.add { border-style: dashed; color: var(--accent); }
+.d-empty b { display: block; margin-bottom: .2rem; }
+.d-group summary { display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; }
+.d-group .d-list { padding: 0; margin-bottom: .5rem; }
+.d-group .row { display: flex; flex-wrap: wrap; gap: .4rem; }
+.d-open { display: flex; flex-direction: column; gap: .5rem; }
+.d-open-row { display: flex; gap: .7rem; align-items: flex-start; }
+.d-check input { width: 24px; height: 24px; margin: 0; accent-color: var(--accent); }
+.d-who { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.link-btn { align-self: flex-start; border: 0; background: none; padding: .3rem 0; font: inherit; font-size: .88rem; font-weight: 600; color: var(--accent); cursor: pointer; }
+.d-problems h2 { margin-top: 0; }
+.d-q { margin: .8rem 0 .4rem; font-weight: 600; }
+.d-export { display: flex; flex-wrap: wrap; gap: .5rem; }

@@ -242,6 +242,21 @@ export interface ReportSummary { problem: string; cause: string; result: string 
 /** Problemanalyse (FSM-Schritt 1.1): je Problem Ursache, Lösung, weitere Maßnahmen */
 export interface ReportProblem { problem: string; cause: string; solution: string; measures: string; photos?: string[] }
 
+/** Tagebuch-Eintrag: ein Stichpunkt während des Einsatzes */
+export interface DiaryEntry {
+  id: string;
+  /** ISO-Datum des Tages */
+  date: string;
+  /** Baugruppe (leer = Allgemein) */
+  group: string;
+  text: string;
+  /** noch offen (sonst erledigt) */
+  open?: boolean;
+  /** zuständig für einen offenen Punkt */
+  who?: string;
+  photos?: string[];
+}
+
 export interface ServiceReport {
   id: string;
   createdAt: string;
@@ -281,6 +296,10 @@ export interface ServiceReport {
   safetyOk?: 'ja' | 'nein';
   customerRemarks?: string;
   fsm?: { activityId: string; code: string; sentAt?: string };
+  /** Tagebuch-Modus: Stichpunkte statt FSM-Formular (neue Berichte) */
+  diary?: DiaryEntry[];
+  /** Baugruppen des Einsatzes, in dieser Reihenfolge im Bericht */
+  groups?: string[];
 }
 
 export interface Expense {
