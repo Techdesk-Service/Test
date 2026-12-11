@@ -296,9 +296,16 @@ export interface ServiceReport {
   safetyOk?: 'ja' | 'nein';
   customerRemarks?: string;
   fsm?: { activityId: string; code: string; sentAt?: string };
-  /** Tagebuch-Modus: Stichpunkte statt FSM-Formular (neue Berichte) */
+  /** Kurzbericht: nur Aktueller Status, Durchgeführte Arbeiten, Offene Punkte (neue Berichte) */
+  simple?: boolean;
+  statusItems?: string[];
+  workItems?: string[];
+  workPhotos?: string[];
+  /** Aktueller Status als Text (für PDF, PowerPoint, FSM; aus statusItems erzeugt) */
+  status?: string;
+  /** @deprecated Tagebuch-Entwurf – wird beim Öffnen in den Kurzbericht übernommen */
   diary?: DiaryEntry[];
-  /** Baugruppen des Einsatzes, in dieser Reihenfolge im Bericht */
+  /** @deprecated */
   groups?: string[];
 }
 

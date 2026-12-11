@@ -1328,5 +1328,10 @@ Weitere Angaben (optional) ⇒ More details (optional)
 So wird der Bericht – direkt aus deinen Stichpunkten. Ändern geht im Tagebuch. Hier fehlt nur noch die Übergabe. ⇒ This is the report – made directly from your bullet points. Edit them in the diary. Only the handover is still needed here.
 Fehlt noch: {} ⇒ Still missing: {}
 {} Stichpunkte ⇒ {} bullet points
+Gravierendes Problem separat erfassen (optional) ⇒ Record a serious problem separately (optional)
+z. B. Anlage läuft im Automatikbetrieb ⇒ e.g. Line runs in automatic mode
+z. B. Greifer neu eingemessen ⇒ e.g. Gripper re-calibrated
+z. B. Ready-Signal von Eclipse fehlt ⇒ e.g. Ready signal from Eclipse missing
+{} Arbeiten · {} offen ⇒ {} work items · {} open
 `;
 export default DICT;

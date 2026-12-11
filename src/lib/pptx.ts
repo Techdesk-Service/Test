@@ -78,11 +78,13 @@ export async function downloadPptx(r: ServiceReport, b: Branding) {
   // 3 Ausgangslage
   // Leere Kopffelder (Maschine, Einsatzart …) erscheinen nicht
   const lines = (...xs: [string, string | undefined][]) => xs.filter(([, x]) => (x ?? '').trim()).map(([k, x]) => (k ? `${k}: ${x!.trim()}` : x!.trim())).join('\n');
-  cards(content(t.background, t.general), [
+  const bg = [
     ...(r.initialSituation.trim() ? [{ title: t.arrival, text: r.initialSituation.trim() }] : []),
+    ...((r.status ?? '').trim() ? [{ title: t.status, text: r.status!.trim() }] : []),
     { title: r.equipment.trim() ? t.equipment : t.machineNos, text: lines(['', r.equipment], [t.projectNo, r.projectNumber], [t.machineNos, r.machineNumbers], ...(r.noCounter ? [] : [[t.hours, r.operatingHours], [t.cycles, r.machineCycles]] as [string, string | undefined][])) },
     { title: r.assignmentType.trim() ? t.assignment : t.servicePeriod, text: lines(['', r.assignmentType], [t.servicePeriod, r.servicePeriod], [t.technicians, r.technicians]) },
-  ]);
+  ];
+  for (let i = 0; i < bg.length; i += 3) cards(content(t.background, t.general), bg.slice(i, i + 3));
 
   // 4 Findings
   for (let i = 0; i < f.length; i += 3)

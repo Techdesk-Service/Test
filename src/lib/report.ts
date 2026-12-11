@@ -90,6 +90,7 @@ export function fsmSections(r: ServiceReport): FsmSection[] {
   const f = filled(r.findings), rec = filled(r.recommendations);
   const s1: FsmSection = { step: '1', title: t.step1, fields: [
     { label: t.arrival, text: r.initialSituation.trim() },
+    ...((r.status ?? '').trim() ? [{ label: t.status, text: r.status!.trim() }] : []),
     { label: t.work, text: f.length ? joinItems(f) : M, required: true },
     { label: t.noFurther, text: r.noFurtherMeasures ? t.yes : '', check: true },
     ...(r.noFurtherMeasures ? [] : [{ label: t.further, text: rec.length ? joinItems(rec) : M, required: true }]),
@@ -215,12 +216,14 @@ export function reportPages(r: ServiceReport, b: Branding, summary = r.summary):
     ...(r.noCounter ? [] : [[t.hours, r.operatingHours ?? ''], [t.cycles, r.machineCycles ?? '']])].filter(([, x]) => x.trim());
   const info = rows.map(([k, x]) => `<tr><td>${k}</td><td>${esc(x.trim())}</td></tr>`).join('');
   const blocks2: { html: string; h: number; head?: string }[] = [{ html: sum + sec(N(), t.general) + `<div class="card"><table class="info">${info}</table></div>`, h: sumH + SEC + PADC + rows.length * 9.5 }];
-  if (r.initialSituation.trim()) {
+  for (const [label, body] of [[t.arrival, r.initialSituation], [t.status, r.status ?? '']] as [string, string][]) {
+    if (!body.trim()) continue;
     const n = N();
-    const first = Math.floor((BUDGET - blocks2[0].h - SEC - PADC) / LINE);
-    const parts = chunkText(r.initialSituation, 84, first >= 5 ? first : Math.floor((BUDGET - SEC - PADC) / LINE), Math.floor((BUDGET - SEC - PADC) / LINE));
+    const used = blocks2.reduce((a, b) => a + b.h, 0) % BUDGET;
+    const first = Math.floor((BUDGET - used - SEC - PADC) / LINE);
+    const parts = chunkText(body, 84, first >= 5 ? first : Math.floor((BUDGET - SEC - PADC) / LINE), Math.floor((BUDGET - SEC - PADC) / LINE));
     parts.forEach((x, i) => {
-      const head = sec(n, t.arrival + (i ? ' ' + t.cont : ''));
+      const head = sec(n, label + (i ? ' ' + t.cont : ''));
       blocks2.push({ html: head + `<div class="card">${paras(x)}</div>`, h: SEC + PADC + textLines(x, 84) * LINE });
     });
   }
