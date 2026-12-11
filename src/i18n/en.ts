@@ -450,7 +450,7 @@ Bericht anlegen ⇒ Create report
 Sprache des Berichts ⇒ Report language
 Sprache des Berichts * ⇒ Report language *
 Deutsch schreiben, Englisch ausgeben ⇒ Write in German, output in English
-Bitte wählen – FSM-Text, PDF und PowerPoint werden in dieser Sprache erstellt. „DE → EN“: du schreibst auf Deutsch, Copilot übersetzt. ⇒ Please choose – FSM text, PDF and PowerPoint are created in this language. “DE → EN”: you write in German, Copilot translates.
+Bitte wählen – FSM-Text, PDF und PowerPoint werden in dieser Sprache erstellt. ⇒ Please choose – FSM text, PDF and PowerPoint are created in this language.
 Kunde * ⇒ Customer *
 z. B. Musterfood GmbH ⇒ e.g. Musterfood GmbH
 Standort ⇒ Location

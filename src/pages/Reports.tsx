@@ -11,8 +11,6 @@ import { customerHtml, emptyReport, fileName, fsmSections, fsmText, missingField
 import { fillTemplate, placeholders } from '../lib/templates';
 import type { NumberedItem, ReportProblem, ServiceReport } from '../lib/types';
 import { LANG_LABEL, T, type ReportLang } from '../lib/reportI18n';
-import { outputReport, translates, translationState } from '../lib/reportTranslate';
-import { TranslateCard } from './ReportTranslate';
 import { FullPreview, printReport, ReportPreview } from './ReportDoc';
 import { FsmSendButton } from './FsmParts';
 import { ConfluenceSearchLink } from './ConfluenceParts';
@@ -89,14 +87,13 @@ function HeaderDialog({ initial, onClose, onSave }: { initial?: ServiceReport; o
     </>}>
       <div className="lang-pick" role="radiogroup" aria-label="Sprache des Berichts">
         <span>Sprache des Berichts *</span>
-        {(['de', 'en', 'de-en'] as const).map((l) => {
-          const cur = !r.lang ? '' : r.writeLang === 'de' && r.lang === 'en' ? 'de-en' : r.lang;
-          return <button key={l} type="button" role="radio" aria-checked={cur === l} className={cur === l ? 'on' : ''}
-            onClick={() => setR((x) => ({ ...x, lang: l === 'de' ? 'de' : 'en', writeLang: l === 'de-en' ? 'de' : undefined }))}>
-            <b>{l === 'de' ? 'DE' : l === 'en' ? 'EN' : 'DE → EN'}</b>{l === 'de-en' ? 'Deutsch schreiben, Englisch ausgeben' : LANG_LABEL[l as ReportLang]}
-          </button>;
-        })}
-        {!r.lang && <small>Bitte wählen – FSM-Text, PDF und PowerPoint werden in dieser Sprache erstellt. „DE → EN“: du schreibst auf Deutsch, Copilot übersetzt.</small>}
+        {(['de', 'en'] as const).map((l) => (
+          <button key={l} type="button" role="radio" aria-checked={r.lang === l} className={r.lang === l ? 'on' : ''}
+            onClick={() => setR((x) => ({ ...x, lang: l }))}>
+            <b>{l === 'de' ? 'DE' : 'EN'}</b>{LANG_LABEL[l as ReportLang]}
+          </button>
+        ))}
+        {!r.lang && <small>Bitte wählen – FSM-Text, PDF und PowerPoint werden in dieser Sprache erstellt.</small>}
       </div>
       <div className="form">
         <Field label="Kunde *"><input value={r.customer} onChange={(e) => set('customer', e.target.value)} placeholder="z. B. Musterfood GmbH" /></Field>
@@ -135,7 +132,7 @@ function ReportEditor({ id }: { id: string }) {
     return () => clearTimeout(t);
   }, [r]);
 
-  const out = useMemo(() => (r ? outputReport(r) : null), [r]);
+  const out = r;
   const text = useMemo(() => (out ? fsmText(out) : ''), [out]);
   if (r === undefined) return <Empty>Bericht wird geladen …</Empty>;
   if (r === null) return <Empty>Bericht nicht gefunden. <a href="#/berichte">Zur Übersicht</a></Empty>;
@@ -150,7 +147,7 @@ function ReportEditor({ id }: { id: string }) {
   };
   const add = (list: 'findings' | 'recommendations', item: NumberedItem = { title: '', text: '' }) => setR((x) => x && ({ ...x, [list]: [...x[list], item] }));
   // Beschriftungen im Editor: englische App immer Englisch, sonst die Schreibsprache des Berichts
-  const t = T(s.appLang === 'en' ? 'en' : translates(r) ? 'de' : r.lang);
+  const t = T(s.appLang === 'en' ? 'en' : r.lang);
   const setProblem = (i: number, patch: Partial<ReportProblem>) => setR((x) => x && ({ ...x, problems: (x.problems ?? []).map((p, j) => (j === i ? { ...p, ...patch } : p)) }));
   async function addProblemPhotos(i: number) {
     const files = await pickImages();
@@ -173,10 +170,8 @@ function ReportEditor({ id }: { id: string }) {
   }
 
   const branding = { companyName: s.companyName, logoDataUrl: logo };
-  const untranslated = () => translates(r) && translationState(r).missing.length > 0 && !confirm(`${translationState(r).missing.length} Abschnitte sind noch nicht übersetzt und erscheinen auf Deutsch. Trotzdem erstellen?`);
-  const exportPdf = () => { if (!untranslated()) printReport(reportPages(out!, branding), fileName(r)); };
+  const exportPdf = () => printReport(reportPages(out!, branding), fileName(r));
   async function exportPptx() {
-    if (untranslated()) return;
     setBusy('PowerPoint wird erstellt …');
     try { await downloadPptx(out!, { companyName: s.companyName, logoDataUrl: await logoDataUrl(s.logoDataUrl) }); } catch (e) { toast('Fehler: ' + (e as Error).message); }
     setBusy('');
@@ -243,10 +238,9 @@ function ReportEditor({ id }: { id: string }) {
 
           <div className="fsm-steps" aria-label="Aufbau wie in FSM">
             <span className="step on">1</span><i /><span className="step on">1.1</span><i /><span className="step on">1.2</span><i /><span className="step on">2</span>
-            <small>{translates(r) ? 'Deutsch → English' : LANG_LABEL[r.lang ?? 'en']}</small>
+            <small>{LANG_LABEL[r.lang ?? 'en']}</small>
           </div>
 
-          {translates(r) && <TranslateCard r={r} onChange={setR} />}
 
           <section className="card fsm-step">
             <h2><span className="step">1</span> {t.step1}</h2>
