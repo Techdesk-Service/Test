@@ -26,7 +26,8 @@ export function MilesCard({ compact }: { compact?: boolean }) {
   const [show, setShow] = useState(false);
   const [edit, setEdit] = useState(false);
   const hasCard = !!(s.mmNumber || s.mmFront || s.mmStatus !== 'member');
-  const name = s.mmCardName || s.name;
+  // Musterkarte ohne eigene Daten: neutraler Beispielname statt des eigenen Namens
+  const name = hasCard ? (s.mmCardName || s.name) : 'Max Mustermann';
 
   const front = s.mmFront
     ? <div className="mm-face mm-photo"><img src={s.mmFront} alt="Servicekarte Vorderseite" /></div>
