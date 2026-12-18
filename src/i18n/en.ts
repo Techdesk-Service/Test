@@ -1387,5 +1387,49 @@ Mitgliedsnummer (optional) ⇒ Membership number (optional)
 Kartenfarbe ⇒ Card colour
 Kreditkarten ohne Foto: Auf der Karte stehen Nummer und Prüfnummer, die gehören nicht in eine App. Für Zahlungen nutze die App deiner Bank bzw. von American Express. ⇒ Credit cards without photos: the card shows the number and security code, which don't belong in an app. For payments use your bank's or American Express's app.
 Alles bleibt nur auf diesem Gerät. TechDesk meldet sich nirgends an und speichert keine Zugangsdaten. ⇒ Everything stays on this device. TechDesk doesn't sign in anywhere and stores no login data.
+Meine Kalender ⇒ My calendars
++ Kalender verbinden ⇒ + Connect calendar
+Kalender verbinden ⇒ Connect calendar
+Privaten Google-Kalender, iCloud oder Outlook einblenden – dann hast du alle Termine in einem Kalender. Die Termine werden nur gelesen und bleiben auf diesem Gerät. ⇒ Show your private Google, iCloud or Outlook calendar – then all your appointments are in one calendar. Appointments are only read and stay on this device.
+Google Kalender ⇒ Google Calendar
+Kalender-Abo (Link) ⇒ Calendar subscription (link)
+ICS-Datei ⇒ ICS file
+anzeigen ⇒ show
+↻ Abgleichen ⇒ ↻ Sync
+Datei aktualisieren ⇒ Update file
+noch nicht abgeglichen ⇒ not synced yet
+gerade abgeglichen ⇒ just synced
+vor {} Min. abgeglichen ⇒ synced {} min ago
+vor {} Std. abgeglichen ⇒ synced {} h ago
+am {} abgeglichen ⇒ synced on {}
+{} · {} ⇒ {} · {}
+Von Google abmelden ⇒ Sign out of Google
+Von Google abgemeldet ⇒ Signed out of Google
+{}: {} Termine ⇒ {}: {} appointments
+{} verbunden · {} Termine ⇒ {} connected · {} appointments
+{} Kalender verbunden · {} Termine ⇒ {} calendars connected · {} appointments
+„{}“ entfernen? Die Termine dieses Kalenders verschwinden aus TechDesk (im Original bleiben sie). ⇒ Remove “{}”? Its appointments disappear from TechDesk (they stay in the original).
+Melde dich mit deinem privaten Google-Konto an. TechDesk liest deine Termine nur (keine Änderungen) und speichert sie auf diesem Gerät. ⇒ Sign in with your private Google account. TechDesk only reads your appointments (no changes) and stores them on this device.
+Google Client-ID ⇒ Google client ID
+Mit Google anmelden ⇒ Sign in with Google
+Verbinde … ⇒ Connecting …
+Welche Kalender sollen erscheinen? ⇒ Which calendars should appear?
+ (Hauptkalender) ⇒  (main calendar)
+ · schon verbunden ⇒  · already connected
+{} Kalender hinzufügen ⇒ Add {} calendars
+Datei wählen & hinzufügen ⇒ Choose file & add
+z. B. Familie, iCloud, Verein ⇒ e.g. Family, iCloud, Club
+Kalender-Adresse (ICS / webcal) ⇒ Calendar address (ICS / webcal)
+Bitte eine gültige Adresse eingeben. ⇒ Please enter a valid address.
+Bitte mit Google verbinden. ⇒ Please connect to Google.
+Für Google Kalender fehlt noch die Client-ID. ⇒ The client ID for Google Calendar is still missing.
+Google-Anmeldung abgebrochen. ⇒ Google sign-in cancelled.
+Das Google-Fenster wurde blockiert – Pop-ups für TechDesk erlauben. ⇒ The Google window was blocked – allow pop-ups for TechDesk.
+Google-Anmeldung abgelaufen – bitte erneut abgleichen. ⇒ Google sign-in expired – please sync again.
+Kalender bei Google nicht mehr gefunden. ⇒ Calendar no longer found at Google.
+Unter diesem Link liegt kein Kalender (ICS). ⇒ There is no calendar (ICS) at this link.
+Bitte die ICS-Datei erneut auswählen. ⇒ Please choose the ICS file again.
+Dieser Anbieter erlaubt den direkten Abruf aus einer Web-App nicht. Nutze stattdessen „Google Kalender“ oder lade die ICS-Datei herunter und füge sie als „ICS-Datei“ hinzu. ⇒ This provider doesn't allow direct access from a web app. Use “Google Calendar” instead, or download the ICS file and add it as “ICS file”.
+Aus „{}“ – ändern oder löschen bitte dort; beim nächsten Abgleich übernimmt TechDesk die Änderung. ⇒ From “{}” – please edit or delete it there; TechDesk picks up the change at the next sync.
 `;
 export default DICT;
