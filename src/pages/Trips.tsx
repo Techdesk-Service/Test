@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { IssueList } from './Docs';
 import { tripDocIssues } from '../lib/traveldocs';
 import { MilesCard } from './MilesCard';
+import { MemberCards } from './MemberCards';
 import { useEffect, useRef, useState } from 'react';
 import { navigate, routeParam } from '../App';
 import { CopyButton, download, Empty, eur, Field, PageHeader, useToast } from '../components';
@@ -40,6 +41,7 @@ export default function Trips() {
       <PageHeader title="Reiseplanung" actions={<><MailSyncButton auto /><ConcurSyncButton /><button className="btn primary" onClick={() => navigate('reisen', 'neu')}>+ Neue Reise</button></>} />
       <TravelTabs active="planung" />
       <MilesCard />
+      <MemberCards />
       {trips.length === 0 && <Empty>Noch keine Reisen. Plane Anreise und Hotel und rechne Spesen & Verpflegungspauschalen automatisch.<div className="empty-actions"><TravelDemoButton /></div></Empty>}
       {upcoming.length > 0 && <><h2 className="h2">Anstehend</h2><div className="cards">{upcoming.map(row)}</div></>}
       {past.length > 0 && <><h2 className="h2">Vergangen</h2><div className="cards">{past.map(row)}</div></>}

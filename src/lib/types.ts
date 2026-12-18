@@ -134,6 +134,8 @@ export interface Settings {
   quickTiles?: import('./quick').QuickTile[];
   /** Startseite: sichtbare Bausteine und Reihenfolge */
   homeWidgets?: import('./homeWidgets').HomeWidget[];
+  /** Weitere Karten unter Reisen (Kreditkarten nur mit Endziffern) – nur auf diesem Gerät */
+  memberCards?: import('./memberCards').MemberCard[];
   /** optional: Such-Link mit {q} (z. B. Microsoft-365-Suche) */
   oneDriveQueryUrl: string;
   /** Jenkins: Maschinen-Simulation (Simu-Archiv erstellen) – nur im Firmennetz */

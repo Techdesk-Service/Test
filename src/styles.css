@@ -879,3 +879,32 @@ section.card[id="urlaub"] { scroll-margin-top: 80px; }
 .widget-list .icon svg { transform: rotate(90deg); margin: 0; }
 .widget-list .icon:disabled { opacity: .3; cursor: default; }
 .home-trips .list small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Weitere Karten */
+.mc-card .card-head h2 { display: flex; align-items: center; gap: .45rem; }
+.mc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .8rem; }
+.mc-tile { all: unset; display: block; position: relative; aspect-ratio: 1.586; cursor: pointer; border-radius: 14px; transition: transform .15s; -webkit-tap-highlight-color: transparent; }
+.mc-tile:hover { transform: translateY(-2px); }
+.mc-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.mc-face { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; padding: 7% 7.5%; container-type: inline-size;
+  box-shadow: 0 6px 18px rgba(15, 30, 60, .18); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.mc-face::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 45%); }
+.mc-face .mm-brand { font-size: 7.4cqw; line-height: 1.15; max-width: 75%; }
+.mc-face .mm-chip { width: 14%; }
+.mc-face .mm-status { font-size: 5.4cqw; }
+.mc-face .mm-num { font-size: 7.6cqw; margin: .15rem 0 .35rem; }
+.mc-face .mm-bottom { font-size: 4.8cqw; }
+.mc-face .mm-bottom small { font-size: 3.6cqw; }
+.mc-face .mm-back-info { font-size: 5.6cqw; }
+.mc-face .mm-back-info b { font-size: 6.6cqw; }
+.mc-kind { font-size: 4.2cqw; text-transform: uppercase; letter-spacing: .1em; opacity: .8; }
+.mc-big { max-width: 400px; margin: 0 auto .9rem; }
+.mc-actions { justify-content: center; margin-bottom: .4rem; }
+.mc-actions .btn { display: inline-flex; align-items: center; gap: .4rem; }
+.mc-preview { position: relative; aspect-ratio: 1.586; max-width: 300px; margin: 0 auto 1rem; }
+.mc-empty { all: unset; display: flex; align-items: center; gap: .8rem; width: 100%; box-sizing: border-box; padding: 1rem; border: 1px dashed var(--line); border-radius: 12px; cursor: pointer; color: var(--accent); }
+.mc-empty span { display: flex; flex-direction: column; gap: .15rem; }
+.mc-empty small { color: var(--muted); }
+.mc-presets h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: .9rem 0 .4rem; }
+.mc-preset { display: inline-flex; align-items: center; gap: .45rem; }
+.mc-preset i { width: 12px; height: 12px; border-radius: 3px; flex: none; }

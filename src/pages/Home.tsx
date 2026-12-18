@@ -10,6 +10,7 @@ import { CopilotSearchCard, DocSearchCard, MsbSearchCard, MuKnowsSearchCard } fr
 import { db, saveSettings, useSettings } from '../db';
 import { Modal } from '../components';
 import { MilesCard } from './MilesCard';
+import { MemberCards } from './MemberCards';
 import { HOME_WIDGETS, defaultHome, groupWidgets, homeWidgets, moveWidget, type HomeWidget, type HomeWidgetId } from '../lib/homeWidgets';
 import { addDays, formatDateDE, isoWeek, todayISO, weekday, weekdayShort } from '../lib/dates';
 import { holidayName } from '../lib/holidays';
@@ -97,6 +98,7 @@ export default function Home() {
       </section>
     ),
     miles: <MilesCard compact />,
+    cards: <MemberCards />,
     quick: <section className="card home-quick"><QuickAccess /></section>,
   };
 
