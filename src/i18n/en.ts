@@ -1333,5 +1333,31 @@ z. B. Anlage läuft im Automatikbetrieb ⇒ e.g. Line runs in automatic mode
 z. B. Greifer neu eingemessen ⇒ e.g. Gripper re-calibrated
 z. B. Ready-Signal von Eclipse fehlt ⇒ e.g. Ready signal from Eclipse missing
 {} Arbeiten · {} offen ⇒ {} work items · {} open
+Startseite anpassen ⇒ Customize home
+Standard ⇒ Default
+Wähle aus, was auf der Startseite erscheinen soll, und ändere mit den Pfeilen die Reihenfolge. {} von {} Bausteinen sind sichtbar. ⇒ Choose what appears on the home screen and use the arrows to change the order. {} of {} blocks are visible.
+Kennzahl · {} ⇒ Key figure · {}
+Gearbeitete Stunden gegen Soll ⇒ Hours worked vs. target
+Aktueller Stand ⇒ Current balance
+Resturlaub im laufenden Jahr ⇒ Remaining vacation this year
+Anzahl in den nächsten 14 Tagen ⇒ Number in the next 14 days
+Anzahl anstehender Reisen ⇒ Number of upcoming trips
+Hinweise Reisedokumente ⇒ Travel document alerts
+Pass, Visum, Impfungen (nur wenn etwas fällig ist) ⇒ Passport, visa, vaccinations (only when something is due)
+FSM-Einsätze ⇒ FSM jobs
+Nur wenn FSM eingerichtet ist ⇒ Only if FSM is set up
+Wissensdatenbank durchsuchen ⇒ Search the knowledge base
+Firmen-KI fragen ⇒ Ask the company AI
+Microsoft Copilot fragen ⇒ Ask Microsoft Copilot
+Eigene Dateien durchsuchen ⇒ Search your files
+Maschinensoftware suchen ⇒ Search machine software
+Schaltpläne und Zeichnungen suchen ⇒ Search wiring diagrams and drawings
+Anstehende Termine ⇒ Upcoming appointments
+Letzte Serviceberichte ⇒ Recent service reports
+Nur wenn Reisen geplant sind ⇒ Only when trips are planned
+Servicekarte ⇒ Service card
+Eigene Links und Bereiche ⇒ Your own links and sections
+{} nach oben ⇒ Move {} up
+{} nach unten ⇒ Move {} down
 `;
 export default DICT;
