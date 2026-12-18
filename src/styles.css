@@ -908,3 +908,21 @@ section.card[id="urlaub"] { scroll-margin-top: 80px; }
 .mc-presets h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: .9rem 0 .4rem; }
 .mc-preset { display: inline-flex; align-items: center; gap: .45rem; }
 .mc-preset i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+
+/* Meine Kalender */
+.ext-cals .card-head h2 { display: flex; align-items: center; gap: .45rem; }
+.ext-list { list-style: none; margin: 0 0 .6rem; padding: 0; display: grid; gap: .4rem; }
+.ext-list li { display: flex; align-items: center; gap: .6rem; padding: .5rem .6rem; border: 1px solid var(--line); border-radius: 10px; flex-wrap: wrap; }
+.ext-list li.off .ext-info { opacity: .55; }
+.ext-info { flex: 1; min-width: 160px; display: flex; flex-direction: column; }
+.ext-info small { color: var(--muted); font-size: .8rem; }
+.ext-info small.neg { color: var(--neg, #d64545); }
+.ext-color { position: relative; width: 22px; height: 22px; flex: none; cursor: pointer; }
+.ext-color input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.ext-color i { display: block; width: 100%; height: 100%; border-radius: 6px; }
+.ext-list .icon { background: none; border: 1px solid var(--line); border-radius: 8px; width: 30px; height: 30px; display: grid; place-items: center; cursor: pointer; color: var(--text); padding: 0; }
+.ext-tabs { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; margin-bottom: 1rem; }
+.ext-tabs button { text-align: center; }
+.ext-pick { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+.ext-dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.pre-wrap { white-space: pre-wrap; }

@@ -27,6 +27,8 @@ export interface CalendarEvent {
   tripId?: string;
   /** SAP FSM: Herkunft (Einsätze legen Innendienst/Vorgesetzte in SAP an, nie TechDesk) */
   fsm?: { code?: string; serviceCall?: string; equipment?: string };
+  /** Aus einem weiteren Kalender (Google, ICS-Abo) – nur lesend, wird beim Abgleich ersetzt */
+  ext?: { cal: string };
 }
 
 export type TimeKind = 'arbeit' | 'kunde' | 'reise' | 'bereitschaft' | 'urlaub' | 'sonderurlaub' | 'krank' | 'gleittag';
@@ -136,6 +138,10 @@ export interface Settings {
   homeWidgets?: import('./homeWidgets').HomeWidget[];
   /** Weitere Karten unter Reisen (Kreditkarten nur mit Endziffern) – nur auf diesem Gerät */
   memberCards?: import('./memberCards').MemberCard[];
+  /** Weitere Kalender (privat): Google, ICS-Abos, ICS-Dateien */
+  extCalendars?: import('./extcal').ExtCalendar[];
+  /** OAuth-Client-ID für Google Kalender (nur lesen) */
+  googleClientId?: string;
   /** optional: Such-Link mit {q} (z. B. Microsoft-365-Suche) */
   oneDriveQueryUrl: string;
   /** Jenkins: Maschinen-Simulation (Simu-Archiv erstellen) – nur im Firmennetz */

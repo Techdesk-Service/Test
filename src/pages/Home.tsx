@@ -17,6 +17,8 @@ import { holidayName } from '../lib/holidays';
 import { balanceDate, fmtHours, overtimeBalance, summarizeRange, vacationSummary, withCalendarVacation } from '../lib/time';
 import { fmtDays } from './Time';
 import { EVENT_TYPES, TIME_KINDS } from '../lib/types';
+import { extColor, visibleEvents } from '../lib/extcal';
+import { useExtAutoSync } from './ExtCalendars';
 
 const greeting = () => { const h = new Date().getHours(); return h < 11 ? 'Guten Morgen' : h < 18 ? 'Hallo' : 'Guten Abend'; };
 
@@ -25,7 +27,9 @@ export default function Home() {
   const today = todayISO();
   const monday = addDays(today, -((weekday(today) + 6) % 7));
   const in14 = addDays(today, 14);
-  const events = useLiveQuery(() => db.events.where('endDate').aboveOrEqual(today).filter((e) => e.startDate <= in14).sortBy('startDate'), [today]) ?? [];
+  const allEvents = useLiveQuery(() => db.events.where('endDate').aboveOrEqual(today).filter((e) => e.startDate <= in14).sortBy('startDate'), [today]) ?? [];
+  const events = visibleEvents(allEvents, s.extCalendars);
+  useExtAutoSync();
   const rawTimes = useLiveQuery(() => db.times.toArray(), []) ?? [];
   const vacEvents = useLiveQuery(() => db.events.where('type').equals('urlaub').toArray(), []) ?? [];
   const times = withCalendarVacation(rawTimes, vacEvents);
@@ -70,7 +74,7 @@ export default function Home() {
           <ul className="list">
             {events.slice(0, 3).map((e) => (
               <li key={e.id} onClick={() => navigate('kalender', e.startDate)}>
-                <span className="dot" style={{ background: EVENT_TYPES[e.type].color }} />
+                <span className="dot" style={{ background: extColor(e, s.extCalendars) ?? EVENT_TYPES[e.type].color }} />
                 <div><b>{e.title}</b><small>{formatDateDE(e.startDate)}{e.endDate !== e.startDate ? ` – ${formatDateDE(e.endDate)}` : ''}{e.startTime ? ` · ${e.startTime}` : ''}{e.location ? ` · ${e.location}` : ''}</small></div>
               </li>
             ))}

@@ -11,6 +11,8 @@ import { FsmSyncButton } from './FsmParts';
 import { ConfluenceSearchLink } from './ConfluenceParts';
 import { ToolLinks } from './ToolLinks';
 import { fromIcs, toIcs } from '../lib/ics';
+import { extColor, visibleEvents } from '../lib/extcal';
+import { ExtCalendarsCard } from './ExtCalendars';
 import { EVENT_TYPES, type CalendarEvent, type EventType } from '../lib/types';
 
 export default function CalendarPage() {
@@ -35,7 +37,11 @@ export default function CalendarPage() {
   const gridStart = addDays(month, -((weekday(month) + 6) % 7));
   const gridEnd = addDays(gridStart, 41);
   const events = useLiveQuery(() => db.events.where('startDate').belowOrEqual(gridEnd).filter((e) => e.endDate >= gridStart).toArray(), [gridStart, gridEnd]) ?? [];
-  const shown = filter ? events.filter((e) => e.type === filter) : events;
+  const cals = s.extCalendars;
+  const visible = visibleEvents(events, cals);
+  const shown = filter ? visible.filter((e) => e.type === filter) : visible;
+  const color = (e: CalendarEvent) => extColor(e, cals) ?? EVENT_TYPES[e.type].color;
+  const calName = (e: CalendarEvent) => (e.ext ? cals?.find((c) => c.id === e.ext!.cal)?.name : undefined);
   const on = (d: string) => shown.filter((e) => e.startDate <= d && e.endDate >= d).sort((a, b) => (a.startTime ?? '').localeCompare(b.startTime ?? ''));
 
   const shift = (n: number) => {
@@ -55,7 +61,8 @@ export default function CalendarPage() {
     toast(`${evs.length} Termine importiert`);
   }
   async function exportIcs() {
-    const all = await db.events.toArray();
+    // Termine aus verbundenen Kalendern gehören ihrem Original-Kalender und werden nicht mit exportiert
+    const all = (await db.events.toArray()).filter((e) => !e.ext);
     download('techdesk-kalender.ics', toIcs(all), 'text/calendar;charset=utf-8');
   }
 
@@ -114,9 +121,9 @@ export default function CalendarPage() {
                 <span className="num">{Number(d.slice(8))}</span>
                 {hol && <span className="hol">{hol}</span>}
                 {!hol && halfDayName(d) && <span className="hol half">{halfDayName(d)}</span>}
-                {evs.slice(0, 3).map((e) => <span key={e.id} className="chip" style={{ background: EVENT_TYPES[e.type].color }}>{e.title}</span>)}
+                {evs.slice(0, 3).map((e) => <span key={e.id} className="chip" style={{ background: color(e) }}>{e.title}</span>)}
                 {evs.length > 3 && <span className="more">+{evs.length - 3}</span>}
-                {evs.length > 0 && <span className="dots">{evs.slice(0, 4).map((e) => <i key={e.id} style={{ background: EVENT_TYPES[e.type].color }} />)}</span>}
+                {evs.length > 0 && <span className="dots">{evs.slice(0, 4).map((e) => <i key={e.id} style={{ background: color(e) }} />)}</span>}
               </button>
             </Fragment>
           );
@@ -129,12 +136,14 @@ export default function CalendarPage() {
         {on(selected).length === 0 ? <p className="muted">Keine Termine. Doppelklick auf einen Tag legt einen Termin an.</p> : (
           <ul className="list">{on(selected).map((e) => (
             <li key={e.id} onClick={() => setEdit(e)}>
-              <span className="dot" style={{ background: EVENT_TYPES[e.type].color }} />
-              <div><b>{e.id.startsWith('fsm-') && <span className="sap-tag fsm">FSM</span>}{e.title}</b><small>{e.fsm?.code ? `${e.fsm.code} · ` : ''}{EVENT_TYPES[e.type].label}{e.startTime ? ` · ${e.startTime}–${e.endTime ?? ''}` : ' · ganztägig'}{e.customer ? ` · ${e.customer}` : ''}{e.location ? ` · ${e.location}` : ''}</small></div>
+              <span className="dot" style={{ background: color(e) }} />
+              <div><b>{e.id.startsWith('fsm-') && <span className="sap-tag fsm">FSM</span>}{e.title}</b><small>{e.fsm?.code ? `${e.fsm.code} · ` : ''}{calName(e) ?? EVENT_TYPES[e.type].label}{e.startTime ? ` · ${e.startTime}–${e.endTime ?? ''}` : ' · ganztägig'}{e.customer ? ` · ${e.customer}` : ''}{e.location ? ` · ${e.location}` : ''}</small></div>
             </li>))}</ul>
         )}
         <p className="legend">{Object.values(EVENT_TYPES).map((t) => <span key={t.label}><i style={{ background: t.color }} />{t.label}</span>)}</p>
       </section>
+
+      <ExtCalendarsCard />
 
       <details className="card">
         <summary><b>Feiertage {year} · {STATES[s.state]}</b> <span className="muted small">({yearHolidays.length} arbeitsfreie Tage{vac.halfDays.length ? ' + 2 halbe' : ''})</span></summary>
@@ -155,10 +164,23 @@ export default function CalendarPage() {
         {s.state === 'BY' && <p className="muted small">Mariä Himmelfahrt (15.08.) gilt in Gemeinden mit überwiegend katholischer Bevölkerung – das ist der Großteil Bayerns. Das Augsburger Friedensfest (08.08.) gilt nur im Stadtgebiet Augsburg und ist nicht eingetragen.</p>}
       </details>
 
-      {edit && <EventEditor ev={edit} onClose={() => setEdit(null)} />}
+      {edit && (edit.ext ? <ExtEventView ev={edit} calName={calName(edit)} onClose={() => setEdit(null)} /> : <EventEditor ev={edit} onClose={() => setEdit(null)} />)}
       {carryOpen && <CarryOverEditor year={year} current={vac.carryOver} suggestion={prevHasData ? Math.max(0, prev.remaining) : null}
         onSave={(v) => { void saveSettings({ vacationCarryOver: { ...s.vacationCarryOver, [String(year)]: v } }); setCarryOpen(false); }} onClose={() => setCarryOpen(false)} />}
     </>
+  );
+}
+
+/** Termin aus einem verbundenen Kalender: nur ansehen – geändert wird im Original */
+function ExtEventView({ ev, calName, onClose }: { ev: CalendarEvent; calName?: string; onClose: () => void }) {
+  const when = `${formatDateDE(ev.startDate)}${ev.endDate !== ev.startDate ? ` – ${formatDateDE(ev.endDate)}` : ''}${ev.startTime ? ` · ${ev.startTime}–${ev.endTime ?? ''}` : ' · ganztägig'}`;
+  return (
+    <Modal title={ev.title} onClose={onClose} footer={<><span className="spacer" /><button className="btn primary" onClick={onClose}>Schließen</button></>}>
+      <p><b>{when}</b></p>
+      {ev.location && <p>{ev.location} · <a className="link" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.location)}`} target="_blank" rel="noreferrer">In Karten öffnen ↗</a></p>}
+      {ev.notes && <p className="pre-wrap">{ev.notes}</p>}
+      <p className="muted small">Aus „{calName ?? 'verbundener Kalender'}“ – ändern oder löschen bitte dort; beim nächsten Abgleich übernimmt TechDesk die Änderung.</p>
+    </Modal>
   );
 }
 
