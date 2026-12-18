@@ -132,6 +132,8 @@ export interface Settings {
   oneDriveUrl: string;
   /** Schnellzugriff (leer = Standard) */
   quickTiles?: import('./quick').QuickTile[];
+  /** Startseite: sichtbare Bausteine und Reihenfolge */
+  homeWidgets?: import('./homeWidgets').HomeWidget[];
   /** optional: Such-Link mit {q} (z. B. Microsoft-365-Suche) */
   oneDriveQueryUrl: string;
   /** Jenkins: Maschinen-Simulation (Simu-Archiv erstellen) – nur im Firmennetz */

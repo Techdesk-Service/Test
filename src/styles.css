@@ -865,3 +865,17 @@ section.card[id="urlaub"] { scroll-margin-top: 80px; }
 .s-sec .thumbs { margin-top: .5rem; }
 .s-q { margin: .8rem 0 .4rem; font-weight: 600; }
 .s-export { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* Startseite anpassen */
+.home-customize { display: flex; justify-content: center; margin: .4rem 0 1.2rem; }
+.widget-list { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .35rem; }
+.widget-list li { display: flex; align-items: center; gap: .35rem; padding: .45rem .55rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.widget-list li.off { opacity: .6; }
+.widget-toggle { flex: 1; display: flex; align-items: center; gap: .6rem; cursor: pointer; min-width: 0; }
+.widget-toggle input { width: 18px; height: 18px; flex: none; }
+.widget-toggle span { display: flex; flex-direction: column; min-width: 0; }
+.widget-toggle small { color: var(--muted); font-size: .8rem; }
+.widget-list .icon { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; background: none; border: 1px solid var(--line); color: var(--text); cursor: pointer; padding: 0; flex: none; }
+.widget-list .icon svg { transform: rotate(90deg); margin: 0; }
+.widget-list .icon:disabled { opacity: .3; cursor: default; }
+.home-trips .list small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
