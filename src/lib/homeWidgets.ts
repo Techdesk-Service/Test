@@ -21,6 +21,7 @@ export const HOME_WIDGETS = {
   reports: { title: 'Zuletzt bearbeitet', sub: 'Letzte Serviceberichte', layout: 'half', on: true },
   trips: { title: 'Anstehende Reisen', sub: 'Nur wenn Reisen geplant sind', layout: 'half', on: true },
   miles: { title: 'Miles & More', sub: 'Servicekarte', layout: 'half', on: false },
+  cards: { title: 'Weitere Karten', sub: 'Kreditkarten, Hotel- und Mitgliedskarten', layout: 'half', on: false },
   quick: { title: 'Schnellzugriff', sub: 'Eigene Links und Bereiche', layout: 'half', on: true },
 } as const satisfies Record<string, { title: string; sub: string; layout: WidgetLayout; on: boolean }>;
 

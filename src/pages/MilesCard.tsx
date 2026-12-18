@@ -74,13 +74,12 @@ export function MilesCard({ compact }: { compact?: boolean }) {
   );
 }
 
-// Einstellungen vom Elternteil übernehmen: ein eigener useSettings() liefert beim ersten Rendern noch die Standardwerte
-function MilesEdit({ s, onClose }: { s: Settings; onClose: () => void }) {
+/** Kartenfoto aufnehmen oder aus der Galerie wählen, zuschneiden und auf Kartenformat bringen */
+export function useCardShot<S extends string>(onDone: (side: S, url: string, portrait: boolean) => void) {
   const toast = useToast();
-  const [d, setD] = useState({ mmStatus: s.mmStatus, mmNumber: s.mmNumber, mmCardName: s.mmCardName, mmValidUntil: s.mmValidUntil, mmFront: s.mmFront, mmBack: s.mmBack, mmUrl: s.mmUrl, mmPortrait: s.mmPortrait });
-  const [shot, setShot] = useState<{ side: 'mmFront' | 'mmBack'; shot: Shot } | null>(null);
+  const [shot, setShot] = useState<{ side: S; shot: Shot } | null>(null);
 
-  async function take(side: 'mmFront' | 'mmBack', camera: boolean) {
+  function take(side: S, camera: boolean) {
     const i = document.createElement('input');
     i.type = 'file'; i.accept = 'image/*';
     if (camera) i.setAttribute('capture', 'environment');
@@ -106,15 +105,14 @@ function MilesEdit({ s, onClose }: { s: Settings; onClose: () => void }) {
       const c = document.createElement('canvas');
       c.width = portrait ? 631 : 1000; c.height = portrait ? 1000 : 631;
       c.getContext('2d')!.drawImage(im, 0, 0, c.width, c.height);
-      const url = c.toDataURL('image/jpeg', 0.82);
-      setD((x) => ({ ...x, [shot.side]: url, ...(shot.side === 'mmFront' ? { mmPortrait: portrait } : {}) }));
+      onDone(shot.side, c.toDataURL('image/jpeg', 0.82), portrait);
       setShot(null);
     };
     im.src = page.dataUrl;
   }
 
-  if (shot) return (
-    <Modal title={shot.side === 'mmFront' ? 'Vorderseite zuschneiden' : 'Rückseite zuschneiden'} onClose={() => setShot(null)} footer={<>
+  const modal = shot && (
+    <Modal title={shot.side.toLowerCase().includes('front') ? 'Vorderseite zuschneiden' : 'Rückseite zuschneiden'} onClose={() => setShot(null)} footer={<>
       <button className="btn" onClick={() => setShot(null)}>Verwerfen</button><span className="spacer" />
       <button className="btn primary" onClick={accept}>Übernehmen</button></>}>
       <p className="muted small">Ecken auf die Kartenkanten ziehen – das Bild wird gerade gerückt.</p>
@@ -129,17 +127,33 @@ function MilesEdit({ s, onClose }: { s: Settings; onClose: () => void }) {
       </div>
     </Modal>
   );
+  return { take, modal };
+}
 
-  const photo = (side: 'mmFront' | 'mmBack', label: string) => (
+/** Feld für ein Kartenfoto: Vorschau, Foto/Galerie, Entfernen */
+export function CardPhotoField({ label, src, portrait, onTake, onRemove }: { label: string; src?: string; portrait?: boolean; onTake: (camera: boolean) => void; onRemove: () => void }) {
+  return (
     <div className="mm-photo-field">
       <span>{label}</span>
-      {d[side] ? <img className={d.mmPortrait ? 'portrait' : ''} src={d[side]} alt={label} /> : <div className="mm-photo-empty"><Icon name="card" size={28} /></div>}
+      {src ? <img className={portrait ? 'portrait' : ''} src={src} alt={label} /> : <div className="mm-photo-empty"><Icon name="card" size={28} /></div>}
       <div className="row wrap">
-        <button className="btn small" onClick={() => take(side, true)}>📷 Foto</button>
-        <button className="btn small" onClick={() => take(side, false)}>Galerie</button>
-        {d[side] && <button className="btn small ghost" onClick={() => setD({ ...d, [side]: '' })}>Entfernen</button>}
+        <button className="btn small" onClick={() => onTake(true)}>📷 Foto</button>
+        <button className="btn small" onClick={() => onTake(false)}>Galerie</button>
+        {src && <button className="btn small ghost" onClick={onRemove}>Entfernen</button>}
       </div>
     </div>
+  );
+}
+
+// Einstellungen vom Elternteil übernehmen: ein eigener useSettings() liefert beim ersten Rendern noch die Standardwerte
+function MilesEdit({ s, onClose }: { s: Settings; onClose: () => void }) {
+  const toast = useToast();
+  const [d, setD] = useState({ mmStatus: s.mmStatus, mmNumber: s.mmNumber, mmCardName: s.mmCardName, mmValidUntil: s.mmValidUntil, mmFront: s.mmFront, mmBack: s.mmBack, mmUrl: s.mmUrl, mmPortrait: s.mmPortrait });
+  const { take, modal } = useCardShot<'mmFront' | 'mmBack'>((side, url, portrait) => setD((x) => ({ ...x, [side]: url, ...(side === 'mmFront' ? { mmPortrait: portrait } : {}) })));
+  if (modal) return modal;
+
+  const photo = (side: 'mmFront' | 'mmBack', label: string) => (
+    <CardPhotoField label={label} src={d[side]} portrait={d.mmPortrait} onTake={(camera) => take(side, camera)} onRemove={() => setD({ ...d, [side]: '' })} />
   );
 
   return (

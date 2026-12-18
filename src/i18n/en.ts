@@ -1359,5 +1359,33 @@ Servicekarte ⇒ Service card
 Eigene Links und Bereiche ⇒ Your own links and sections
 {} nach oben ⇒ Move {} up
 {} nach unten ⇒ Move {} down
+Weitere Karten ⇒ More cards
+Kreditkarten, Hotel- und Mitgliedskarten ⇒ Credit, hotel and membership cards
++ Karte ⇒ + Card
+Karte hinzufügen ⇒ Add card
+z. B. American Express, Marriott Bonvoy, Hilton Honors, Sixt, BahnCard ⇒ e.g. American Express, Marriott Bonvoy, Hilton Honors, Sixt, BahnCard
+{} öffnen ⇒ Open {}
+{} öffnen ↗ ⇒ Open {} ↗
+Nummer kopiert ⇒ Number copied
+Von Kreditkarten speichert TechDesk nur die letzten 4 Ziffern. ⇒ For credit cards TechDesk only stores the last 4 digits.
+Karte antippen zum Umdrehen. ⇒ Tap the card to flip it.
+Vorlage wählen – Farbe und Link sind dann schon eingetragen. Oder eine eigene Karte anlegen. ⇒ Choose a template – colour and link are filled in. Or create your own card.
+Kreditkarte ⇒ Credit card
+Hotel ⇒ Hotel
+Airline ⇒ Airline
+Sonstige ⇒ Other
++ Eigene Karte ⇒ + Custom card
+Neue Karte ⇒ New card
+„{}“ von diesem Gerät entfernen? ⇒ Remove “{}” from this device?
+Karte gespeichert ⇒ Card saved
+Art ⇒ Type
+Programm / Karte ⇒ Programme / card
+Kartenart ⇒ Card type
+Letzte 4 Ziffern (optional) ⇒ Last 4 digits (optional)
+Mehr wird bewusst nicht gespeichert – keine volle Nummer, keine Prüfnummer, keine PIN. ⇒ Nothing more is stored on purpose – no full number, no security code, no PIN.
+Mitgliedsnummer (optional) ⇒ Membership number (optional)
+Kartenfarbe ⇒ Card colour
+Kreditkarten ohne Foto: Auf der Karte stehen Nummer und Prüfnummer, die gehören nicht in eine App. Für Zahlungen nutze die App deiner Bank bzw. von American Express. ⇒ Credit cards without photos: the card shows the number and security code, which don't belong in an app. For payments use your bank's or American Express's app.
+Alles bleibt nur auf diesem Gerät. TechDesk meldet sich nirgends an und speichert keine Zugangsdaten. ⇒ Everything stays on this device. TechDesk doesn't sign in anywhere and stores no login data.
 `;
 export default DICT;
